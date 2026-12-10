@@ -5,6 +5,7 @@ include $(LOCAL_PATH)/../../../common.mk
 ifeq ($(use_hwc2),true)
 
 LOCAL_MODULE                  := hwcomposer.$(TARGET_BOARD_PLATFORM)
+LOCAL_REQUIRED_MODULES        := libgrallocutils libsdmutils
 LOCAL_VENDOR_MODULE           := true
 LOCAL_MODULE_RELATIVE_PATH    := hw
 LOCAL_MODULE_TAGS             := optional
