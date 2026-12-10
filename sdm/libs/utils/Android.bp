@@ -1,0 +1,17 @@
+cc_library_shared {
+    name: "libsdmutils",
+    defaults: ["display_defaults"],
+    vendor: true,
+    cflags: [
+        "-DDEBUG_CALC_FPS",
+        "-Wno-sign-conversion",
+        "-DLOG_TAG=\"SDM\"",
+    ],
+    srcs: [
+        "debug.cpp",
+        "rect.cpp",
+        "sys.cpp",
+        "formats.cpp",
+        "utils.cpp",
+    ],
+}
