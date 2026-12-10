@@ -13,6 +13,7 @@ cc_library_shared {
         "libhardware",
         "libqdMetaData",
         "libdl",
+        "android.hardware.graphics.common@1.1",
         "android.hardware.graphics.common@1.2",
         "android.hardware.graphics.mapper@2.0",
         "android.hardware.graphics.mapper@2.1",
@@ -20,7 +21,13 @@ cc_library_shared {
         "android.hardware.graphics.mapper@4.0",
     ],
     header_libs: ["qti_kernel_headers"],
-    srcs: ["gr_utils.cpp", "gr_adreno_info.cpp"],
+    // Preserve the helper ABI used by legacy MSM8953 camera blobs.
+    srcs: [
+        "gr_utils.cpp",
+        "gr_adreno_info.cpp",
+        "legacy/gr_utils.cpp",
+        "legacy/gr_adreno_info.cpp",
+    ],
 }
 
 cc_library_shared {
