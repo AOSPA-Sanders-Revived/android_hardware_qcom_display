@@ -1,0 +1,20 @@
+cc_library_shared {
+    name: "libdrmutils",
+    vendor: true,
+    cflags: [
+        "-DLOG_TAG=\"DRMUTILS\"",
+        "-Wall",
+        "-Werror",
+        "-fno-operator-names",
+    ],
+    shared_libs: [
+        "libdrm",
+        "libdl",
+    ],
+    header_libs: ["qti_kernel_headers"],
+    srcs: [
+        "drm_master.cpp",
+        "drm_res_mgr.cpp",
+        "drm_lib_loader.cpp",
+    ],
+}
